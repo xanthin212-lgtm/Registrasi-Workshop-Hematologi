@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrasi Workshop Hematologi</title>
+  <style>
+    :root{--bg:#f7f8fa;--card:#ffffff;--text:#111827;--muted:#6b7280;--primary:#2563eb;--primary-700:#1d4ed8;--danger:#dc2626;}
+    *{box-sizing:border-box} body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Helvetica, Arial;
+  color: var(--text);
+  background: url("https://png.pngtree.com/thumb_back/fh260/background/20241017/pngtree-microscope-with-lab-glassware-science-laboratory-research-and-development-concept-image_16413146.jpg")
+    center/cover fixed no-repeat;
+  min-height: 100vh;
+}
+
+    .container{max-width:640px;margin:32px auto;padding:0 16px}
+    .card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  padding: 24px;
+}
+
+
+   h1 {
+  font-size: 1.8rem;
+  margin: 0 0 8px;
+  text-align: center;
+  color: #064e3b; /* warna hijau giok elegan */
+}
+ p.desc{margin:0 0 16px;color:var(--muted)}
+h2{font-size:1.5rem;margin:0 0 8px;text-align: center;} p.desc{margin:0 0 16px;color:var(--muted)}
+    form{display:grid;gap:12px}
+    label{font-weight:600}
+    input[type="text"],input[type="email"],input[type="file"]{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;font:inherit}
+    input[type="file"]{padding:10px}
+    .hint{font-size:.875rem;color:var(--muted)}
+    .error{color:var(--danger);font-size:.9rem}
+    .row{display:grid;gap:12px}
+    @media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+    button{appearance:none;border:0;background:var(--primary);color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:12px 14px;border-radius:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    a.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;background:#10b981;color:#fff;border-radius:12px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Registrasi Workshop Hematologi</h1>
+<h2>"PITFALLS IN HEMATOLOGY: STRENGTHENING ACCURACY THROUGH CONFIRMATORY TESTING"</h2>
+      <p class="desc">Isi data di bawah ini dengan benar. Bukti transfer maksimal 1 MB (jpg/png/pdf).</p>
+
+      <form id="regForm" novalidate>
+        <div class="row">
+          <div>
+            <label for="nama">Nama Lengkap</label>
+            <input id="nama" name="nama" type="text" placeholder="Nama lengkap" required />
+          </div>
+          <div>
+            <label for="nik">NIK</label>
+            <input id="nik" name="nik" type="text" placeholder="16 digit" pattern="\\d{16}" required />
+            <div class="hint">Contoh: 16 digit angka</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="email">Email Plataran Sehat</label>
+            <input id="email" name="email" type="email" placeholder="nama@plataransehat.com" required />
+            <div class="hint">Gunakan email kerja Plataran Sehat.</div>
+          </div>
+          <div>
+            <label for="wa">No. WhatsApp</label>
+            <input id="wa" name="wa" type="text" placeholder="08xxxxxxxxxx" required />
+            <div class="hint">Format angka, awali dengan 08</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="bukti">Bukti Transfer (jpg/png/pdf, ≤ 1 MB)</label>
+          <input id="bukti" name="bukti" type="file" accept="image/jpeg,image/png,application/pdf" required />
+          <div class="hint">Ukuran file maksimal 1 MB</div>
+        </div>
+
+        <div id="error" class="error" style="display:none"></div>
+
+        <div class="actions">
+          <button id="submitBtn" type="submit">Kirim</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+      </form>
+
+      <div id="success" class="success" style="display:none;margin-top:12px"></div>
+      <div id="waJoin" style="display:none;margin-top:8px">
+        <a id="waLink" class="btn" href="#" target="_blank" rel="noopener">Join Grup WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwW3bOvsvny8ukeenCZUj2qvebmDvWUNkMbHtTgfFgd8Mpg6YL8SDaFQjoEp6MMHS7o/exec';
+    const WHATSAPP_LINK = 'https://chat.whatsapp.com/FdSklS9yObBJ9JvLVQLgLo';
+
+  const form = document.getElementById('regForm');
+  const errorEl = document.getElementById('error');
+  const successEl = document.getElementById('success');
+  const waJoin = document.getElementById('waJoin');
+  const waLink = document.getElementById('waLink');
+  const submitBtn = document.getElementById('submitBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function showError(msg){ errorEl.textContent = msg; errorEl.style.display = 'block'; }
+  function clearError(){ errorEl.style.display = 'none'; errorEl.textContent = ''; }
+  function sanitizePhone(p){ return (p || '').replace(/[^0-9]/g, '').replace(/^(\+?62)/,'0'); }
+
+  // helper: file -> base64 (tanpa prefix data:)
+  const fileToBase64 = (file) => new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const res = fr.result; // "data:xxx;base64,AAA..."
+      const base64 = String(res).split(',')[1];
+      resolve(base64);
+    };
+    fr.onerror = reject;
+    fr.readAsDataURL(file);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearError(); successEl.style.display='none'; waJoin.style.display='none';
+
+    const nama  = document.getElementById('nama').value.trim();
+    const nik   = document.getElementById('nik').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const wa    = sanitizePhone(document.getElementById('wa').value.trim());
+    const bukti = document.getElementById('bukti').files[0];
+
+    if(!nama||!nik||!email||!wa||!bukti) return showError('Semua field wajib diisi.');
+    if(!/^\d{16}$/.test(nik)) return showError('NIK harus 16 digit.');
+    if(!/^.+@.+\..+$/.test(email)) return showError('Email tidak valid.');
+    if(!/^0\d{8,14}$/.test(wa)) return showError('No. WhatsApp tidak valid.');
+    if(bukti.size > 1024*1024) return showError('Ukuran bukti transfer melebihi 1 MB.');
+    const okType = ['image/jpeg','image/png','application/pdf'].includes(bukti.type);
+    if(!okType) return showError('Format bukti transfer harus jpg/png/pdf.');
+
+    submitBtn.disabled = true; submitBtn.textContent = 'Mengirim...';
+
+    try {
+      const base64 = await fileToBase64(bukti);
+      const payload = {
+        nama, nik, email, wa,
+        bukti: { name: bukti.name, type: bukti.type, size: bukti.size, data: base64 }
+      };
+
+      const res = await fetch(SCRIPT_URL, {
+  method: 'POST',
+//  headers: { 'Content-Type': 'application/json' }, // HAPUS ini
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // GANTI ke text/plain
+  body: JSON.stringify(payload),
+});
+
+      const data = await res.json();
+      if(!res.ok || !data.success) throw new Error(data.message || 'Gagal menyimpan.');
+
+      successEl.textContent = 'Registrasi berhasil!';
+      successEl.style.display = 'block';
+      waLink.href = WHATSAPP_LINK;
+      waJoin.style.display = 'block';
+      form.reset();
+    } catch (err) {
+      showError(err.message || 'Terjadi kesalahan tak terduga.');
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = 'Kirim';
+    }
+  });
+
+  resetBtn.addEventListener('click', ()=>{ form.reset(); clearError(); successEl.style.display='none'; waJoin.style.display='none'; });
+</script>
